@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --rp-navy: #071830;
+    --rp-blue: #101F30;
+    --rp-teal: #B57E42;
+    --rp-bg: #E9D4B5;
+    --rp-surface: #DFC399;
+    --rp-border: rgba(181, 126, 66, 0.55);
+    --rp-text: #071830;
+    --rp-text-muted: #273B56;
+    --rp-success: #16794B;
+    --rp-warning: #A15C00;
+    --rp-error: #B42318;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --rp-bg: #071830;
+    --rp-surface: #101F30;
+    --rp-border: rgba(181, 126, 66, 0.35);
+    --rp-text: #F4E7D3;
+    --rp-text-muted: #E9D4B5;
+  }
+
+  body {
+    font-family: "Public Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    background-color: var(--rp-bg);
+    color: var(--rp-text);
+  }
+
+  .dark body {
+    background: radial-gradient(circle at 20% 10%, #102542 0%, #071830 58%, #040D1B 100%);
+    color: #F4E7D3;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+html.text-large {
+  font-size: 18px;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cosmic Holographic Chrome — strictly on outer interface surfaces, NEVER over reading text */
+.dark .rp-holo-chrome {
+  background-color: rgba(11, 17, 33, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(56, 189, 248, 0.22);
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.08) inset;
+}
+
+.dark .rp-holo-bar {
+  background: linear-gradient(90deg, rgba(10, 18, 38, 0.92), rgba(22, 18, 52, 0.9), rgba(10, 22, 46, 0.92));
+  border-color: rgba(56, 189, 248, 0.22);
+}
+
+/* Navy Blue, Champagne Gold & Warm Sand Theme — scoped strictly to inner portal pages (excludes Home/Landing) */
+.rp-navy-sand-portal {
+  --rp-navy-deep: #071830;
+  --rp-navy-mid: #101F30;
+  --rp-navy-soft: #1B3252;
+  --rp-gold: #B57E42;
+  --rp-gold-deep: #8C5C27;
+  --rp-gold-panel: #DFC399;
+  --rp-gold-panel-alt: #D6B583;
+  --rp-sand: #E9D4B5;
+  --rp-sand-light: #F4E7D3;
+  background-color: #E9D4B5;
+  color: #071830;
+}
+
+.dark .rp-navy-sand-portal {
+  color-scheme: dark;
+  background: radial-gradient(circle at 20% 10%, #102542 0%, #071830 58%, #040D1B 100%);
+  color: #F4E7D3;
+}
+
+.rp-navy-sand-portal .rp-nav-chrome {
+  background-color: #071830;
+  border-color: rgba(181, 126, 66, 0.38);
+  color: #F4E7D3;
+}
+
+.rp-navy-sand-portal .rp-context-chrome {
+  background-color: #101F30;
+  border-color: rgba(181, 126, 66, 0.35);
+  color: #E9D4B5;
+}
+
+.rp-navy-sand-portal .rp-holo-bar {
+  background: linear-gradient(90deg, #051122 0%, #071830 50%, #051122 100%);
+  border-color: rgba(181, 126, 66, 0.42);
+}
+
+.dark .rp-navy-sand-portal .rp-holo-chrome {
+  background-color: rgba(7, 24, 48, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(181, 126, 66, 0.32);
+  box-shadow: 0 0 0 1px rgba(181, 126, 66, 0.1) inset;
+}
+
+.rp-navy-sand-portal .rp-nav-chrome select option,
+.rp-navy-sand-portal .rp-context-chrome select option,
+.dark .rp-navy-sand-portal select option {
+  background-color: #071830;
+  color: #F4E7D3;
+}
+
+/* Clean, glare-free reading surface for AI answers */
+.rp-reading-surface {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.rp-reading-surface .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+  margin: 0.9rem 0;
+}
+
+.dark .rp-reading-surface .katex {
+  color: #F4E7D3;
+}
+
+/* Legacy prose helper retained for secondary views */
+.rp-markdown h1,
+.rp-markdown h2,
+.rp-markdown h3,
+.rp-markdown h4 {
+  font-weight: 600;
+  color: inherit;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  line-height: 1.35;
+}
+
+.rp-markdown h2 { font-size: 1.15rem; }
+.rp-markdown h3 { font-size: 1.02rem; }
+.rp-markdown p { margin-bottom: 0.75em; }
+.rp-markdown p:last-child { margin-bottom: 0; }
+.rp-markdown ul, .rp-markdown ol {
+  margin-left: 1.25rem;
+  margin-bottom: 0.85em;
+  padding-left: 0.25rem;
+}
+.rp-markdown ul { list-style-type: disc; }
+.rp-markdown ol { list-style-type: decimal; }
+.rp-markdown li { margin-bottom: 0.35em; }
+.rp-markdown a {
+  color: #071830;
+  text-decoration: underline;
+  text-decoration-color: #B57E42;
+  text-underline-offset: 2px;
+}
+.dark .rp-markdown a {
+  color: #DFC399;
+}
+
+/* High-contrast legibility overrides for Navy / Champagne Gold in Dark Mode */
+.dark .rp-navy-sand-portal .text-\[\#071830\] {
+  color: #F4E7D3;
+}
+
+.dark .rp-navy-sand-portal .text-\[\#8C5C27\] {
+  color: #DFC399;
+}
+
+.dark .rp-navy-sand-portal button.bg-\[\#071830\],
+.dark .rp-navy-sand-portal a.bg-\[\#071830\] {
+  background-color: #B57E42;
+  color: #071830;
+}
+
+.dark .rp-navy-sand-portal button.bg-\[\#071830\]:hover,
+.dark .rp-navy-sand-portal a.bg-\[\#071830\]:hover {
+  background-color: #C99457;
+}

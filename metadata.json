@@ -1,0 +1,10 @@
+{
+  "name": "ResearchPilot AI",
+  "description": "An intelligent multi-agent college admission guidance portal with hybrid RAG, deterministic eligibility analysis, personalized recommendations, and verified source citations.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
